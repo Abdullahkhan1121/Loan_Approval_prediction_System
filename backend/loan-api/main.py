@@ -2,8 +2,18 @@ from fastapi import FastAPI
 import joblib
 import numpy as np
 from schemas import LoanInput
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # 🔥 Load Random Forest model
 model = joblib.load("model/random_forest_loan_model.pkl")
